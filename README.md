@@ -1,55 +1,38 @@
-# Tarsis — Juego de Texto
+# Tarsis
 
-Aventura de texto ambientada en la estación espacial automatizada **Tarsis**, ubicada entre Ceres y Marte. El jugador es un operador que llega a una revisión rutinaria y descubre que algo ha salido muy mal.
+Aventura de texto en la estación automática **Tarsis**, entre Ceres y Marte. Llegas para la revisión de rutina de siempre y encuentras polvo donde no debería haberlo, una nave que ya no está y un mensaje grabado con tu propia voz.
 
-Construido con HTML5, CSS3 y JavaScript vanilla. Sin dependencias externas.
-
----
+Tienes treinta minutos de oxígeno. No alcanzan para verlo todo.
 
 ## Cómo jugar
 
-1. Abre `index.html` en un navegador moderno (Chrome, Firefox, Edge).
-2. Escribe `JUGAR` y presiona Enter para iniciar la misión.
-3. Escribe `AYUDA` para ver la lista de comandos disponibles.
+Abre `index.html` en el navegador y escribe `JUGAR`. Se juega escribiendo órdenes en español, sin importar mayúsculas ni tildes:
 
-Los comandos se escriben en **español** y no distinguen entre mayúsculas y minúsculas.
+| Orden | |
+| --- | --- |
+| `MIRAR` | describe la sala |
+| `IR <sala>` o solo `<sala>` | muévete a una sala contigua |
+| `EXAMINAR <cosa>` | inspecciona algo |
+| `BUSCAR` | registra la sala a fondo |
+| `USAR <cosa>` | acciona un panel o sistema |
+| `PENSAR` | ordena lo que sabes, útil si te atascas |
+| `TRAJE` · `PISTAS` | estado del traje y lo descubierto |
+| `AYUDA` | todas las órdenes |
 
----
+Cuando el oxígeno empieza a correr, cada acción gasta un minuto; mirar, pensar y consultar el traje no gastan. Tab autocompleta y las flechas recorren las órdenes anteriores.
 
-## Comandos
+Hay **cinco finales** y siete pistas. Uno de los finales solo se alcanza si entiendes qué pasó en Tarsis.
 
-| Comando | Descripción |
-|---|---|
-| `JUGAR` | Iniciar o reiniciar la misión |
-| `MIRAR` / `VER` | Observar la sala actual |
-| `IR [sala]` | Moverse a otra sala |
-| `EXAMINAR [objeto]` | Inspeccionar algo en detalle |
-| `USAR [objeto]` | Interactuar con un elemento |
-| `ACTIVAR [sistema]` | Activar un sistema de la estación |
-| `REVISAR TRAJE` | Ver estado del traje y registro |
-| `ENVIAR SEÑAL` | Transmitir señal de emergencia |
-| `GRABAR` | Grabar mensaje al final de la misión |
-| `AYUDA` | Mostrar lista de comandos |
-| `SALIR` | Abandonar la partida |
+## Desarrollo
 
-## Salas
+HTML, CSS y JavaScript sin dependencias ni build.
 
-`ESCOTILLA` · `PASILLO` · `MANTENIMIENTO` · `CONTROL` · `COMPUTO` · `MEDICA`
+- `tarsis.js`: la historia y la lógica, sin DOM.
+- `interfaz.js`: la consola, el historial y los paneles.
+- `historias/tarsis.md`: el relato original.
 
----
+```bash
+node --test test/partidas.test.js   # juega una partida hasta cada final
+```
 
-## Historia
-
-La historia completa de Tarsis está en [`historias/tarsis.md`](historias/tarsis.md).
-
----
-
-## Tecnologías
-
-- HTML5
-- CSS3 (Google Fonts · animaciones · efecto scanlines CRT)
-- JavaScript ES6 (sin frameworks)
-
----
-
-*Felix Llerena — 2024*
+*Félix Llerena*
