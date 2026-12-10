@@ -1,12 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Aegis</title>
-    <link rel="stylesheet" href="style.css">
-    <script type="text/javascript" src="main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TARSIS // Sistema de Operaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="juego">
-    <canvas id="canvas" width="700" height="500" tabindex="1"></canvas>
+<body>
+
+  <div id="terminal">
+
+    <header id="cabecera">
+      <span id="titulo-estacion">TARSIS // SISTEMA DE OPERACIONES REMOTAS</span>
+      <span id="estado-traje">O&#8322;: -- | MOV: 0 | MODO: STAND-BY</span>
+    </header>
+
+    <div class="separador">════════════════════════════════════════════════════════════════════════════════════════</div>
+
+    <div id="contenido">
+
+      <div id="pantalla">
+        <div id="lineas"></div>
+      </div>
+
+      <aside id="panel-lateral">
+
+        <div class="panel-bloque">
+          <div class="panel-titulo">&#9658; MAPA &middot; TARSIS</div>
+          <pre id="mapa-pre">     <span id="mESC">[ESC]</span>
+       |
+     <span id="mPAS">[PAS]</span>--<span id="mMED">[MED]</span>
+    /         \
+<span id="mMNT">[MNT]</span>       <span id="mCTL">[CTL]</span>
+  |           |
+<span id="mMQN">[MQN]</span>       <span id="mCPT">[CPT]</span></pre>
+          <div id="mapa-leyenda">
+            <div>ESC &middot; Escotilla</div>
+            <div>PAS &middot; Pasillo</div>
+            <div>MNT &middot; Mantenimiento</div>
+            <div>MQN &middot; M&aacute;quinas</div>
+            <div>CTL &middot; Control</div>
+            <div>CPT &middot; C&oacute;mputo</div>
+            <div>MED &middot; M&eacute;dica</div>
+          </div>
+        </div>
+
+        <div class="panel-bloque">
+          <div class="panel-titulo">&#9658; SISTEMAS</div>
+          <div id="panel-sistemas"></div>
+        </div>
+
+        <div class="panel-bloque panel-objetivos-bloque">
+          <div class="panel-titulo">&#9658; OBJETIVOS</div>
+          <div id="panel-objetivos"></div>
+        </div>
+
+        <div id="panel-pie-lateral">
+          <div>SECTOR: CERES-MARTE &middot; UA 1.8</div>
+          <div>FECHA SIS: 2247.03.14</div>
+          <div>SCAN: <span id="scan-counter">000000</span></div>
+        </div>
+
+      </aside>
+    </div>
+
+    <div class="separador">════════════════════════════════════════════════════════════════════════════════════════</div>
+
+    <div id="entrada-wrap">
+      <span id="prompt">&gt;&nbsp;</span>
+      <span id="texto-entrada"></span><span id="cursor">&#9608;</span>
+    </div>
+
+    <div class="separador separador-pie">&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;</div>
+
+    <footer id="pie">
+      <span id="version">v1.0 &mdash; FELIX LLERENA &mdash; 2024</span>
+      <span id="hint">AYUDA para ver comandos</span>
+    </footer>
+
+  </div>
+
+  <script src="main.js"></script>
 </body>
 </html>
